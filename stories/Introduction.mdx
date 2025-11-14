@@ -1,0 +1,115 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Introduction" />
+
+# PB Design System POC
+
+Welcome to the PB Design System proof of concept! This is a themeable component library built on top of Material-UI (MUI), customized with our own design tokens.
+
+## 🎨 Features
+
+- **Design Tokens**: Primitive and functional token system supporting light and dark modes
+- **Themed Components**: MUI components restyled with our brand identity
+- **Full TypeScript Support**: Type-safe component API
+- **Storybook Documentation**: Interactive component playground
+- **NPM Package**: Can be installed and used in other projects
+
+## 🚀 Getting Started
+
+### Installation
+
+```bash
+npm install @ruby-soho-87/pb-design-system-poc
+```
+
+### Usage
+
+```tsx
+import { ThemeProvider } from '@mui/material/styles';
+import { Button, lightTheme } from '@ruby-soho-87/pb-design-system-poc';
+
+function App() {
+  return (
+    <ThemeProvider theme={lightTheme}>
+      <Button variant="primary">Click me!</Button>
+    </ThemeProvider>
+  );
+}
+```
+
+## 🎯 Components
+
+This POC includes three core components:
+
+- **Button**: Primary, Secondary, and Text variants with icon support
+- **Checkbox**: Checkbox with label support and indeterminate state
+- **Breadcrumb**: Navigation breadcrumbs with customizable separators
+
+## 🌓 Theme System
+
+The design system includes both light and dark themes built from:
+
+### Primitive Tokens
+Raw color values organized by hue (grey, indigo, green, red, orange, blue, purple)
+
+### Functional Tokens
+Semantic color assignments that map primitives to component states:
+- Brand Primary (Indigo)
+- Neutral (Grey)
+- Semantic colors (Success, Warning, Error, Info)
+
+### Usage
+
+```tsx
+import { lightTheme, darkTheme, createPBTheme } from '@ruby-soho-87/pb-design-system-poc';
+
+// Use pre-configured themes
+<ThemeProvider theme={lightTheme}>
+  {/* Your app */}
+</ThemeProvider>
+
+// Or create a custom theme
+const customTheme = createPBTheme('dark');
+```
+
+## 📦 What's Exported
+
+```tsx
+// Tokens
+import { 
+  primitives,
+  brandPrimaryTokens,
+  neutralPrimaryTokens,
+  semanticTokens,
+  getTokensForMode 
+} from '@ruby-soho-87/pb-design-system-poc';
+
+// Theme
+import { 
+  lightTheme, 
+  darkTheme, 
+  createPBTheme 
+} from '@ruby-soho-87/pb-design-system-poc';
+
+// Components
+import { 
+  Button, 
+  Checkbox, 
+  Breadcrumb 
+} from '@ruby-soho-87/pb-design-system-poc';
+```
+
+## 🎭 Storybook Controls
+
+Use the **Theme** dropdown in the toolbar above to switch between light and dark modes and see how components adapt!
+
+## 📚 Next Steps
+
+- Explore the component stories in the sidebar
+- Try the interactive controls to see different component states
+- Check the "Docs" tab for detailed prop documentation
+- View the code examples to learn implementation patterns
+
+---
+
+Built with ❤️ using React, TypeScript, MUI, and Storybook
